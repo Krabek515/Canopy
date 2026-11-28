@@ -38,3 +38,10 @@ Thumbs.db
 # agent/ide scaffolding
 .cursor/
 HANDOFF.md
+
+# dev-runtime
+run/
+run_server/
+tools/sound/out/
+tools/bin/
+*.class

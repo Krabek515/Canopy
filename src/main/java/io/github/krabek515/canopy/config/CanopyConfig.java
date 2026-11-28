@@ -10,6 +10,12 @@ public final class CanopyConfig {
     public static final ForgeConfigSpec.IntValue FLOOD_WARNING_SECONDS;
     public static final ForgeConfigSpec.IntValue DRY_SEASON_DAYS;
     public static final ForgeConfigSpec.IntValue WET_SEASON_DAYS;
+    public static final ForgeConfigSpec.DoubleValue HEAT_GAIN_MULTIPLIER;
+    public static final ForgeConfigSpec.DoubleValue WETNESS_GAIN_MULTIPLIER;
+    public static final ForgeConfigSpec.DoubleValue DRY_SPEED_MULTIPLIER;
+    public static final ForgeConfigSpec.DoubleValue SPOILAGE_MULTIPLIER;
+    public static final ForgeConfigSpec.BooleanValue REPLACE_VANILLA_JUNGLES;
+    public static final ForgeConfigSpec.DoubleValue BEAST_DENSITY_MULTIPLIER;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -32,6 +38,30 @@ public final class CanopyConfig {
         WET_SEASON_DAYS = builder
                 .comment("Сколько игровых дней подряд длится мокрый сезон: ливни и паводки вдвое чаще, дождь почти не прекращается.")
                 .defineInRange("wetSeasonDays", 3, 1, 60);
+        builder.pop();
+
+        builder.comment("Множители скорости процессов тела. 1.0 — задуманная сложность, 0.0 выключает накопление.").push("rates");
+        HEAT_GAIN_MULTIPLIER = builder
+                .comment("Как быстро тело греется в джунглевой жаре. 0.0 — жара не убивает, но визуальные эффекты остаются.")
+                .defineInRange("heatGainMultiplier", 1.0, 0.0, 3.0);
+        WETNESS_GAIN_MULTIPLIER = builder
+                .comment("Как быстро игрок промокает под дождём и в воде.")
+                .defineInRange("wetnessGainMultiplier", 1.0, 0.0, 3.0);
+        DRY_SPEED_MULTIPLIER = builder
+                .comment("Как быстро игрок сохнет. Больше — быстрее сохнет.")
+                .defineInRange("drySpeedMultiplier", 1.0, 0.1, 3.0);
+        SPOILAGE_MULTIPLIER = builder
+                .comment("Как быстро сырое мясо портится в инвентаре. 0.0 — не портится вовсе.")
+                .defineInRange("spoilageMultiplier", 1.0, 0.0, 3.0);
+        builder.pop();
+
+        builder.comment("Мир и население.").push("world");
+        REPLACE_VANILLA_JUNGLES = builder
+                .comment("Подменять ли ванильные джунгли биомами Canopy. false — биомы мода можно найти только через /canopy locate в мире, где они уже есть.")
+                .define("replaceVanillaJungles", true);
+        BEAST_DENSITY_MULTIPLIER = builder
+                .comment("Множитель частоты спавна зверей Canopy. 0.0 — звери не появляются сами (яйца и команды работают).")
+                .defineInRange("beastDensityMultiplier", 1.0, 0.0, 2.0);
         builder.pop();
         SPEC = builder.build();
     }

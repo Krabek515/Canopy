@@ -1,6 +1,7 @@
 package io.github.krabek515.canopy.body;
 
 import io.github.krabek515.canopy.capability.SurvivalStats;
+import io.github.krabek515.canopy.config.CanopyConfig;
 import io.github.krabek515.canopy.item.CanopyItems;
 import io.github.krabek515.canopy.item.RawMeatItem;
 import net.minecraft.network.chat.Component;
@@ -29,16 +30,23 @@ public final class FoodSpoilage {
 
     private static boolean spoil(List<ItemStack> stacks) {
         boolean changed = false;
+        double mult = CanopyConfig.SPOILAGE_MULTIPLIER.get();
+        if (mult <= 0) {
+            return false;
+        }
+        int whole = (int) mult;
+        double frac = mult - whole;
         for (int i = 0; i < stacks.size(); i++) {
             ItemStack stack = stacks.get(i);
             if (!stack.is(CanopyItems.RAW_MEAT.get()) || stack.isEmpty()) {
                 continue;
             }
-            int spoil = RawMeatItem.spoilOf(stack) + 1;
+            int spoil = RawMeatItem.spoilOf(stack) + whole
+                    + (Math.random() < frac ? 1 : 0);
             if (spoil >= RawMeatItem.SPOIL_SECONDS) {
                 stacks.set(i, new ItemStack(CanopyItems.SPOILED_MEAT.get(), stack.getCount()));
                 changed = true;
-            } else {
+            } else if (spoil != RawMeatItem.spoilOf(stack)) {
                 stack.getOrCreateTag().putInt(RawMeatItem.TAG_SPOIL, spoil);
             }
         }

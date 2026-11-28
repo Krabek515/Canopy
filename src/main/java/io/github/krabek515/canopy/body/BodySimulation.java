@@ -1,6 +1,7 @@
 package io.github.krabek515.canopy.body;
 
 import io.github.krabek515.canopy.capability.SurvivalStats;
+import io.github.krabek515.canopy.config.CanopyConfig;
 import io.github.krabek515.canopy.item.WornClothing;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -46,16 +47,24 @@ public final class BodySimulation {
             ambient -= 6f + stats.wetness() * 8f;
         }
 
+        float heatMult = CanopyConfig.HEAT_GAIN_MULTIPLIER.get().floatValue();
+        float wetMult = CanopyConfig.WETNESS_GAIN_MULTIPLIER.get().floatValue();
+        float dryMult = CanopyConfig.DRY_SPEED_MULTIPLIER.get().floatValue();
+
         float body = stats.temperature();
-        body += (ambient - body) * (jungle ? 0.12f : 0.3f);
+        float delta = (ambient - body) * (jungle ? 0.12f : 0.3f);
+        if (delta > 0) {
+            delta *= heatMult;
+        }
+        body += delta;
         if (player.isSprinting() && jungle) {
-            body += 0.6f;
+            body += 0.6f * heatMult;
         }
         stats.setTemperature(body);
 
         float wet = stats.wetness();
-        float wetGain = WornClothing.wetGain(player);
-        float drySpeed = WornClothing.drySpeed(player);
+        float wetGain = WornClothing.wetGain(player) * wetMult;
+        float drySpeed = WornClothing.drySpeed(player) * dryMult;
         if (player.isInWater()) {
             wet += 0.18f * wetGain;
         } else if (raining) {

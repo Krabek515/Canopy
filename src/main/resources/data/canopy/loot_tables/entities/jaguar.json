@@ -2,8 +2,8 @@
   "type": "minecraft:entity",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "rolls": 1.0,
+      "bonus_rolls": 0,
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
@@ -17,8 +17,8 @@
       ]
     },
     {
-      "bonus_rolls": 0.0,
-      "rolls": 1.0,
+      "bonus_rolls": 0,
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
@@ -32,6 +32,26 @@
         {
           "condition": "minecraft:random_chance",
           "chance": 0.4
+        }
+      ]
+    },
+    {
+      "bonus_rolls": 0,
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "canopy:jaguar_fang"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance_with_looting",
+          "chance": 0.35,
+          "looting_multiplier": 0.15
         }
       ]
     }

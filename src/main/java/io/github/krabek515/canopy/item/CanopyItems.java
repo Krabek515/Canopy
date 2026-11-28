@@ -99,6 +99,10 @@ public final class CanopyItems {
     public static final RegistryObject<Item> FEATHER_TUFT = ITEMS.register("feather_tuft", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> BONE_SHARD = ITEMS.register("bone_shard", () -> new HintedItem(new Item.Properties(), "item.canopy.bone_shard.hint"));
     public static final RegistryObject<Item> BONE_MACHETE = ITEMS.register("bone_machete", () -> new MacheteItem(net.minecraft.world.item.Tiers.IRON, 2, "item.canopy.bone_machete.hint", false, new Item.Properties()));
+    public static final RegistryObject<Item> JAGUAR_FANG = ITEMS.register("jaguar_fang", () -> new HintedItem(new Item.Properties(), "item.canopy.jaguar_fang.hint"));
+    public static final RegistryObject<Item> CAIMAN_SCUTE = ITEMS.register("caiman_scute", () -> new HintedItem(new Item.Properties(), "item.canopy.caiman_scute.hint"));
+    public static final RegistryObject<Item> GORILLA_SINEW = ITEMS.register("gorilla_sinew", () -> new HintedItem(new Item.Properties(), "item.canopy.gorilla_sinew.hint"));
+    public static final RegistryObject<Item> TROPHY_MACHETE = ITEMS.register("trophy_machete", () -> new MacheteItem(net.minecraft.world.item.Tiers.IRON, 4, "item.canopy.trophy_machete.hint", false, new Item.Properties().durability(700)));
     public static final RegistryObject<Item> RUBBER_SAP = ITEMS.register("rubber_sap", () -> new RubberSapItem(new Item.Properties()));
     public static final RegistryObject<Item> RUBBER_KNOT = ITEMS.register("rubber_knot", () -> new BlockItem(CanopyBlocks.RUBBER_KNOT.get(), new Item.Properties()));
     public static final RegistryObject<Item> CLAY_OVEN = ITEMS.register("clay_oven", () -> new BlockItem(CanopyBlocks.CLAY_OVEN.get(), new Item.Properties()));

@@ -23,7 +23,13 @@
     },
     "sky_color": 7246504,
     "water_color": 1588280,
-    "water_fog_color": 667176
+    "water_fog_color": 667176,
+    "particle": {
+      "type": "minecraft:spore_blossom_air",
+      "options": {
+        "probability": 0.006
+      }
+    }
   },
   "features": [
     [],
@@ -86,9 +92,7 @@
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin",
       "minecraft:vines",
-      "minecraft:patch_melon",
       "canopy:canopy_trees_thin",
       "canopy:stilt_trees",
       "canopy:understory_trees_thin",
@@ -98,7 +102,8 @@
       "canopy:bromeliad",
       "canopy:heliconia",
       "canopy:fallen_log",
-      "canopy:thorny_brush"
+      "canopy:thorny_brush",
+      "minecraft:forest_rock"
     ],
     [
       "canopy:undergrowth",

@@ -42,6 +42,27 @@ public final class ExpeditionCamp {
         give(player, new ItemStack(CanopyItems.GOUGE.get()));
         give(player, new ItemStack(CanopyItems.FIBER_TUNIC.get()));
         give(player, new ItemStack(CanopyItems.NUGGET.get()));
+        // экспедиционные припасы: два раза из полевого набора
+        net.minecraft.util.RandomSource rng = level.getRandom();
+        for (int draw = 0; draw < 2; draw++) {
+            switch (rng.nextInt(6)) {
+                case 0 -> give(player, new ItemStack(CanopyItems.BANDAGE.get(), 2));
+                case 1 -> give(player, new ItemStack(CanopyItems.ANTIDOTE.get()));
+                case 2 -> give(player, new ItemStack(CanopyItems.ROPE.get(), 2));
+                case 3 -> give(player, new ItemStack(CanopyItems.COOKED_MEAT.get(), 2));
+                case 4 -> give(player, new ItemStack(CanopyItems.FLASK.get()));
+                default -> give(player, new ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 1 + rng.nextInt(2)));
+            }
+        }
+        // редкая находка старой экспедиции — причина искать стоянки
+        if (rng.nextFloat() < 0.22f) {
+            switch (rng.nextInt(4)) {
+                case 0 -> give(player, new ItemStack(net.minecraft.world.item.Items.DIAMOND, 1 + rng.nextInt(2)));
+                case 1 -> give(player, new ItemStack(net.minecraft.world.item.Items.EMERALD, 2 + rng.nextInt(3)));
+                case 2 -> give(player, new ItemStack(net.minecraft.world.item.Items.GOLD_INGOT, 2 + rng.nextInt(2)));
+                default -> give(player, new ItemStack(net.minecraft.world.item.Items.EXPERIENCE_BOTTLE, 2 + rng.nextInt(2)));
+            }
+        }
         JournalLearning.note(player, Journal.CAMP);
         JournalLearning.note(player, Journal.GOUGE);
         JournalLearning.note(player, Journal.VEIN);

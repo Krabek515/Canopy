@@ -38,6 +38,10 @@ public class JournalScreen extends Screen {
         return false;
     }
 
+    void debugTab(int index) {
+        this.tab = index;
+    }
+
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         int left = pageLeft();
@@ -80,16 +84,21 @@ public class JournalScreen extends Screen {
 
     private void renderTabs(GuiGraphics graphics, int left, int top) {
         for (int i = 0; i < TABS.length; i++) {
+            boolean active = i == this.tab;
             int x = left + PAGE_W - 2;
             int y = top + 36 + i * 30;
-            int mark = i == this.tab ? 0xFFE7D3AE : 0xFFC4A67A;
-            graphics.fill(x, y, x + MARK_W, y + 24, mark);
-            graphics.fill(x, y, x + MARK_W, y + 1, 0xFF6B4A2C);
-            graphics.fill(x, y + 23, x + MARK_W, y + 24, 0xFF6B4A2C);
-            graphics.fill(x + MARK_W - 1, y, x + MARK_W, y + 24, 0xFF6B4A2C);
+            // активная вкладка — продолжение страницы и выдвигается вправо, остальные тонут в фоне
+            int shift = active ? 3 : 0;
+            int mark = active ? 0xFFE7D3AE : 0xFF9A7A54;
+            int edge = active ? 0xFF6B4A2C : 0xFF5C3E24;
+            graphics.fill(x, y, x + MARK_W + shift, y + 24, mark);
+            graphics.fill(x, y, x + MARK_W + shift, y + 1, edge);
+            graphics.fill(x, y + 23, x + MARK_W + shift, y + 24, edge);
+            graphics.fill(x + MARK_W + shift - 1, y, x + MARK_W + shift, y + 24, edge);
             Component label = Component.translatable(TABS[i]);
-            int textX = x + (MARK_W - this.font.width(label)) / 2;
-            graphics.drawString(this.font, label, textX, y + 8, 0xFF2C2116, false);
+            int textX = x + (MARK_W + shift - this.font.width(label)) / 2;
+            int ink = active ? 0xFF2C2116 : 0xFF3E2E1E;
+            graphics.drawString(this.font, label, textX, y + 8, ink, false);
         }
     }
 
@@ -184,8 +193,9 @@ public class JournalScreen extends Screen {
         graphics.drawString(this.font, progress, left + 22, top + PAGE_H - 14, 0xFF6B4A2C, false);
         if (hovered != null) {
             renderNodeTooltip(graphics, left, top, journal, hovered, mouseX, mouseY);
-        } else {
-            graphics.drawString(this.font, tip, left + PAGE_W - 22 - this.font.width(tip), top + PAGE_H - 14, 0xFF6B4A2C, false);
+        } else if (this.font.width(tip) <= PAGE_W - 44) {
+            // подсказка живёт на строке выше счётчика — никогда не наезжает на него
+            graphics.drawString(this.font, tip, left + PAGE_W - 22 - this.font.width(tip), top + PAGE_H - 25, 0xFF8A6A42, false);
         }
     }
 

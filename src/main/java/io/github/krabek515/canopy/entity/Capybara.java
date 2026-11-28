@@ -33,7 +33,8 @@ public class Capybara extends Beast {
         this.goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Jaguar.class, 12, 1.3, 1.6));
         this.goalSelector.addGoal(3, new AvoidEntityGoal<>(this, Caiman.class, 6, 1.3, 1.6));
         this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 0.9, 40));
-        this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8));
+        this.goalSelector.addGoal(5, new HerdGoal(this, 0.85, 16));
+        this.goalSelector.addGoal(6, new RandomStrollGoal(this, 0.8));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
     }

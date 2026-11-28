@@ -63,7 +63,8 @@ public class Monkey extends PathfinderMob implements GeoEntity {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new FleeGoal());
         this.goalSelector.addGoal(2, new RaidGoal());
-        this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.8));
+        this.goalSelector.addGoal(3, new HerdGoal(this, 0.85, 18));
+        this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.8));
         this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8));
         this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
     }

@@ -1,29 +1,272 @@
 {
-  "entity.jaguar.ambient": {"sounds": [{"type": "event", "name": "minecraft:entity.ocelot.ambient", "pitch": 0.55}]},
-  "entity.jaguar.hurt": {"sounds": [{"type": "event", "name": "minecraft:entity.ocelot.hurt", "pitch": 0.7}]},
-  "entity.jaguar.death": {"sounds": [{"type": "event", "name": "minecraft:entity.ocelot.death", "pitch": 0.55}]},
-  "entity.monkey.ambient": {"sounds": [{"type": "event", "name": "minecraft:entity.parrot.ambient", "pitch": 1.4}]},
-  "entity.monkey.hurt": {"sounds": [{"type": "event", "name": "minecraft:entity.parrot.hurt", "pitch": 1.3}]},
-  "entity.monkey.death": {"sounds": [{"type": "event", "name": "minecraft:entity.parrot.death", "pitch": 1.2}]},
-  "entity.snake.ambient": {"sounds": [{"type": "event", "name": "minecraft:entity.silverfish.ambient", "pitch": 0.65}]},
-  "entity.snake.hurt": {"sounds": [{"type": "event", "name": "minecraft:entity.silverfish.hurt", "pitch": 0.75}]},
-  "entity.snake.death": {"sounds": [{"type": "event", "name": "minecraft:entity.silverfish.death", "pitch": 0.6}]},
-  "entity.agouti.ambient": {"sounds": [{"type": "event", "name": "minecraft:entity.fox.ambient", "pitch": 1.5}]},
-  "entity.agouti.hurt": {"sounds": [{"type": "event", "name": "minecraft:entity.fox.hurt", "pitch": 1.4}]},
-  "entity.agouti.death": {"sounds": [{"type": "event", "name": "minecraft:entity.fox.death", "pitch": 1.3}]},
-  "entity.capybara.ambient": {"sounds": [{"type": "event", "name": "minecraft:entity.pig.ambient", "pitch": 0.6}]},
-  "entity.capybara.hurt": {"sounds": [{"type": "event", "name": "minecraft:entity.pig.hurt", "pitch": 0.7}]},
-  "entity.capybara.death": {"sounds": [{"type": "event", "name": "minecraft:entity.pig.death", "pitch": 0.55}]},
-  "entity.tapir.ambient": {"sounds": [{"type": "event", "name": "minecraft:entity.hoglin.ambient", "pitch": 0.85}]},
-  "entity.tapir.hurt": {"sounds": [{"type": "event", "name": "minecraft:entity.hoglin.hurt", "pitch": 0.9}]},
-  "entity.tapir.death": {"sounds": [{"type": "event", "name": "minecraft:entity.hoglin.death", "pitch": 0.8}]},
-  "entity.caiman.ambient": {"sounds": [{"type": "event", "name": "minecraft:entity.ravager.ambient", "pitch": 0.5}]},
-  "entity.caiman.hurt": {"sounds": [{"type": "event", "name": "minecraft:entity.ravager.hurt", "pitch": 0.6}]},
-  "entity.caiman.death": {"sounds": [{"type": "event", "name": "minecraft:entity.ravager.death", "pitch": 0.5}]},
-  "entity.gorilla.ambient": {"sounds": [{"type": "event", "name": "minecraft:entity.hoglin.ambient", "pitch": 0.7}]},
-  "entity.gorilla.hurt": {"sounds": [{"type": "event", "name": "minecraft:entity.hoglin.hurt", "pitch": 0.75}]},
-  "entity.gorilla.death": {"sounds": [{"type": "event", "name": "minecraft:entity.hoglin.death", "pitch": 0.65}]},
-  "entity.toucan.ambient": {"sounds": [{"type": "event", "name": "minecraft:entity.parrot.ambient", "pitch": 1.0}]},
-  "entity.toucan.hurt": {"sounds": [{"type": "event", "name": "minecraft:entity.parrot.hurt", "pitch": 1.15}]},
-  "entity.toucan.death": {"sounds": [{"type": "event", "name": "minecraft:entity.parrot.death", "pitch": 1.05}]}
+  "entity.jaguar.ambient": {
+    "sounds": [
+      {
+        "name": "canopy:jaguar/ambient1"
+      },
+      {
+        "name": "canopy:jaguar/ambient2"
+      },
+      {
+        "name": "canopy:jaguar/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.canopy.jaguar.ambient"
+  },
+  "entity.jaguar.hurt": {
+    "sounds": [
+      {
+        "name": "canopy:jaguar/hurt1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.jaguar.hurt"
+  },
+  "entity.jaguar.death": {
+    "sounds": [
+      {
+        "name": "canopy:jaguar/death1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.jaguar.death"
+  },
+  "entity.monkey.ambient": {
+    "sounds": [
+      {
+        "name": "canopy:monkey/ambient1"
+      },
+      {
+        "name": "canopy:monkey/ambient2"
+      },
+      {
+        "name": "canopy:monkey/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.canopy.monkey.ambient"
+  },
+  "entity.monkey.hurt": {
+    "sounds": [
+      {
+        "name": "canopy:monkey/hurt1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.monkey.hurt"
+  },
+  "entity.monkey.death": {
+    "sounds": [
+      {
+        "name": "canopy:monkey/death1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.monkey.death"
+  },
+  "entity.snake.ambient": {
+    "sounds": [
+      {
+        "name": "canopy:snake/ambient1"
+      },
+      {
+        "name": "canopy:snake/ambient2"
+      },
+      {
+        "name": "canopy:snake/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.canopy.snake.ambient"
+  },
+  "entity.snake.hurt": {
+    "sounds": [
+      {
+        "name": "canopy:snake/hurt1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.snake.hurt"
+  },
+  "entity.snake.death": {
+    "sounds": [
+      {
+        "name": "canopy:snake/death1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.snake.death"
+  },
+  "entity.agouti.ambient": {
+    "sounds": [
+      {
+        "name": "canopy:agouti/ambient1"
+      },
+      {
+        "name": "canopy:agouti/ambient2"
+      },
+      {
+        "name": "canopy:agouti/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.canopy.agouti.ambient"
+  },
+  "entity.agouti.hurt": {
+    "sounds": [
+      {
+        "name": "canopy:agouti/hurt1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.agouti.hurt"
+  },
+  "entity.agouti.death": {
+    "sounds": [
+      {
+        "name": "canopy:agouti/death1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.agouti.death"
+  },
+  "entity.capybara.ambient": {
+    "sounds": [
+      {
+        "name": "canopy:capybara/ambient1"
+      },
+      {
+        "name": "canopy:capybara/ambient2"
+      },
+      {
+        "name": "canopy:capybara/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.canopy.capybara.ambient"
+  },
+  "entity.capybara.hurt": {
+    "sounds": [
+      {
+        "name": "canopy:capybara/hurt1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.capybara.hurt"
+  },
+  "entity.capybara.death": {
+    "sounds": [
+      {
+        "name": "canopy:capybara/death1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.capybara.death"
+  },
+  "entity.tapir.ambient": {
+    "sounds": [
+      {
+        "name": "canopy:tapir/ambient1"
+      },
+      {
+        "name": "canopy:tapir/ambient2"
+      },
+      {
+        "name": "canopy:tapir/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.canopy.tapir.ambient"
+  },
+  "entity.tapir.hurt": {
+    "sounds": [
+      {
+        "name": "canopy:tapir/hurt1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.tapir.hurt"
+  },
+  "entity.tapir.death": {
+    "sounds": [
+      {
+        "name": "canopy:tapir/death1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.tapir.death"
+  },
+  "entity.caiman.ambient": {
+    "sounds": [
+      {
+        "name": "canopy:caiman/ambient1"
+      },
+      {
+        "name": "canopy:caiman/ambient2"
+      },
+      {
+        "name": "canopy:caiman/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.canopy.caiman.ambient"
+  },
+  "entity.caiman.hurt": {
+    "sounds": [
+      {
+        "name": "canopy:caiman/hurt1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.caiman.hurt"
+  },
+  "entity.caiman.death": {
+    "sounds": [
+      {
+        "name": "canopy:caiman/death1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.caiman.death"
+  },
+  "entity.gorilla.ambient": {
+    "sounds": [
+      {
+        "name": "canopy:gorilla/ambient1"
+      },
+      {
+        "name": "canopy:gorilla/ambient2"
+      },
+      {
+        "name": "canopy:gorilla/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.canopy.gorilla.ambient"
+  },
+  "entity.gorilla.hurt": {
+    "sounds": [
+      {
+        "name": "canopy:gorilla/hurt1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.gorilla.hurt"
+  },
+  "entity.gorilla.death": {
+    "sounds": [
+      {
+        "name": "canopy:gorilla/death1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.gorilla.death"
+  },
+  "entity.toucan.ambient": {
+    "sounds": [
+      {
+        "name": "canopy:toucan/ambient1"
+      },
+      {
+        "name": "canopy:toucan/ambient2"
+      },
+      {
+        "name": "canopy:toucan/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.canopy.toucan.ambient"
+  },
+  "entity.toucan.hurt": {
+    "sounds": [
+      {
+        "name": "canopy:toucan/hurt1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.toucan.hurt"
+  },
+  "entity.toucan.death": {
+    "sounds": [
+      {
+        "name": "canopy:toucan/death1"
+      }
+    ],
+    "subtitle": "subtitles.canopy.toucan.death"
+  }
 }

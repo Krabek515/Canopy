@@ -41,6 +41,7 @@ public class Caiman extends Beast {
 
     @Override
     protected void registerGoals() {
+        this.goalSelector.addGoal(0, new AmbushGoal(this, 6.5));
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.3, true));
         this.goalSelector.addGoal(2, new RandomSwimmingGoal(this, 0.8, 60));
         this.goalSelector.addGoal(3, new RandomStrollGoal(this, 0.5, 200));

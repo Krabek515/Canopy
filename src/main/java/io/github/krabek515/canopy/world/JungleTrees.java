@@ -52,7 +52,20 @@ public final class JungleTrees {
         }
         ball(level, origin.above(height), 3, 1, random);
         ball(level, origin.above(height + 1), 2, 0, random);
-        hangVines(level, origin.above(height - 2), 4, random, 4);
+        // эмерджент распластывает крону над пологом — широкие спутники по сторонам,
+        // каждый на горизонтальной ветви, а не в воздухе
+        int spread = 2 + random.nextInt(2);
+        for (int i = 0; i < spread; i++) {
+            Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+            int reach = 2 + random.nextInt(2);
+            BlockPos limb = origin.above(height - 1);
+            BlockState axisLog = Blocks.JUNGLE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, d.getAxis());
+            for (int step = 1; step <= reach; step++) {
+                set(level, limb.relative(d, step), axisLog);
+            }
+            ball(level, limb.relative(d, reach), 2, 0, random);
+        }
+        hangVines(level, origin.above(height - 2), 4, random, 7);
         hangLianas(level, origin.above(height - 2), 4, random, 3);
         return true;
     }
@@ -78,8 +91,20 @@ public final class JungleTrees {
             }
         }
         ball(level, origin.above(height), 2 + random.nextInt(2), 1, random);
-        hangVines(level, origin.above(height - 1), 3, random, 3);
-        if (random.nextInt(3) == 0) {
+        // широкий плоский полог джунглей: спутники-кроны вокруг верхушки, а не одинокий шар.
+        // каждый спутник соединён с центром перемычкой — листва не парит в воздухе
+        int satellites = 1 + random.nextInt(3);
+        for (int i = 0; i < satellites; i++) {
+            Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+            int reach = 1 + random.nextInt(2);
+            BlockPos off = origin.above(height - random.nextInt(2)).relative(d, reach);
+            for (int step = 1; step < reach; step++) {
+                set(level, origin.above(height).relative(d, step), LEAVES);
+            }
+            ball(level, off, 1 + random.nextInt(2), 0, random);
+        }
+        hangVines(level, origin.above(height - 1), 3, random, 5);
+        if (random.nextInt(3) != 0) {
             hangLianas(level, origin.above(height - 1), 3, random, 2);
         }
         if (random.nextInt(5) == 0) {
@@ -342,6 +367,18 @@ public final class JungleTrees {
     }
 
     /** Сплюснутый шар листвы. */
+    /** Вид листвы кроны по хэшену её центра — стабильно между чанками и перезагрузками мира. */
+    private static BlockState speciesLeaves(BlockPos center) {
+        int h = (center.getX() * 73428767) ^ (center.getZ() * 912271) ^ (center.getY() * 9737333);
+        int roll = ((h % 100) + 100) % 100;
+        net.minecraft.world.level.block.Block b =
+            roll < 55 ? Blocks.JUNGLE_LEAVES
+          : roll < 80 ? Blocks.OAK_LEAVES
+          : roll < 97 ? Blocks.AZALEA_LEAVES
+          : Blocks.FLOWERING_AZALEA_LEAVES;
+        return b.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true).setValue(LeavesBlock.DISTANCE, 1);
+    }
+
     private static void ball(LevelAccessor level, BlockPos center, int radius, int up, RandomSource random) {
         for (int dy = -1; dy <= up; dy++) {
             int r = dy == -1 || dy == up ? radius - 1 : radius;
@@ -354,7 +391,7 @@ public final class JungleTrees {
                     if (dist > r * r + 1 || (dist >= r * r - 1 && random.nextInt(3) == 0)) {
                         continue;
                     }
-                    set(level, center.offset(dx, dy, dz), LEAVES);
+                    set(level, center.offset(dx, dy, dz), speciesLeaves(center));
                 }
             }
         }
@@ -384,17 +421,28 @@ public final class JungleTrees {
         }
     }
 
-    /** Лианы-водоносы под кроной. */
+    /**
+     * Лианы-водоносы под кроной. Висят занавесом: соседние плети наследуют длину друг друга
+     * с маленьким сдвигом, поэтому висят складками, а не одинаковыми столбиками.
+     */
     private static void hangLianas(LevelAccessor level, BlockPos crown, int radius, RandomSource random, int tries) {
         BlockState liana = CanopyBlocks.WATER_LIANA.get().defaultBlockState();
+        Direction curtain = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+        // точка начала занавеса на краю кроны
+        BlockPos edge = crown.relative(curtain, radius - 1).below();
+        int len = 4 + random.nextInt(4);
         for (int i = 0; i < tries; i++) {
-            BlockPos at = crown.offset(random.nextInt(radius * 2 + 1) - radius, -1, random.nextInt(radius * 2 + 1) - radius);
-            BlockPos below = at.below();
+            // шагаем вдоль края, длина плети плавно гуляет — получается складка ткани, не забор
+            Direction along = curtain.getClockWise();
+            BlockPos at = edge.relative(along, i - tries / 2)
+                    .offset(random.nextInt(2), 0, random.nextInt(2));
+            len += random.nextInt(3) - 1;
+            len = Math.max(2, Math.min(7, len));
             BlockState anchor = level.getBlockState(at);
-            if (!(anchor.is(BlockTags.LEAVES) || anchor.is(BlockTags.LOGS)) || !level.getBlockState(below).isAir()) {
+            if (!(anchor.is(BlockTags.LEAVES) || anchor.is(BlockTags.LOGS))) {
                 continue;
             }
-            int len = 3 + random.nextInt(4);
+            BlockPos below = at.below();
             for (int k = 0; k < len && level.getBlockState(below).isAir(); k++) {
                 level.setBlock(below, liana, 2);
                 below = below.below();

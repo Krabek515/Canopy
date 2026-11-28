@@ -7,7 +7,6 @@ import io.github.krabek515.canopy.item.CanopyItems;
 import io.github.krabek515.canopy.item.FlaskItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
@@ -51,17 +50,6 @@ public final class ClientModEvents {
                         CanopyItems.FLASK.get(),
                         ResourceLocation.fromNamespaceAndPath(Canopy.MOD_ID, "water"),
                         (stack, level, entity, seed) -> FlaskItem.waterOf(stack).modelValue()
-                );
-                Minecraft.getInstance().getItemColors().register(
-                        (stack, index) -> index > 0 ? -1 : ((DyeableLeatherItem) stack.getItem()).getColor(stack),
-                        CanopyItems.FIBER_HOOD.get(),
-                        CanopyItems.FIBER_TUNIC.get(),
-                        CanopyItems.FIBER_LEGGINGS.get(),
-                        CanopyItems.FIBER_SANDALS.get(),
-                        CanopyItems.HIDE_HOOD.get(),
-                        CanopyItems.HIDE_COAT.get(),
-                        CanopyItems.HIDE_LEGGINGS.get(),
-                        CanopyItems.HIDE_BOOTS.get()
                 );
             });
         }

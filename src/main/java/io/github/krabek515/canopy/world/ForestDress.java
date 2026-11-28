@@ -120,6 +120,10 @@ public final class ForestDress {
         }
     }
 
+    /**
+     * Почва укладывается пятнами, а не шумом: две октавы плавного шума решают, есть ли здесь
+     * участок иной земли, и какой именно. Трава остаётся хозяином пола — пятна редки и связны.
+     */
     private static void soil(ChunkAccess chunk, BlockPos.MutableBlockPos pos, int x, int y, int z, String biome) {
         if (y <= chunk.getMinBuildHeight()) {
             return;
@@ -133,36 +137,58 @@ public final class ForestDress {
         if (!above.isAir() && above.getFluidState().isEmpty() && !above.is(BlockTags.REPLACEABLE) && !above.is(BlockTags.LEAVES)) {
             return;
         }
-        int roll = mix(x, y, z) % 10;
+        double patch = noise(x, z, 11, 913);
+        double kind = noise(x, z, 23, 5177);
         BlockState floor = switch (biome) {
-            case "canyon" -> switch (roll) {
-                case 0, 1, 2 -> Blocks.COARSE_DIRT.defaultBlockState();
-                case 3 -> Blocks.PACKED_MUD.defaultBlockState();
-                default -> null;
-            };
-            case "highland" -> switch (roll) {
-                case 0, 1, 2 -> Blocks.MOSS_BLOCK.defaultBlockState();
-                case 3, 4 -> Blocks.PODZOL.defaultBlockState();
-                case 5 -> Blocks.ROOTED_DIRT.defaultBlockState();
-                default -> null;
-            };
-            case "flooded" -> switch (roll) {
-                case 0, 1, 2, 3 -> Blocks.MUD.defaultBlockState();
-                case 4, 5, 6 -> Blocks.ROOTED_DIRT.defaultBlockState();
-                case 7 -> Blocks.PODZOL.defaultBlockState();
-                default -> null;
-            };
-            default -> switch (roll) {
-                case 0, 1, 2 -> Blocks.ROOTED_DIRT.defaultBlockState();
-                case 3, 4 -> Blocks.PODZOL.defaultBlockState();
-                case 5, 6 -> Blocks.MUD.defaultBlockState();
-                case 7 -> Blocks.COARSE_DIRT.defaultBlockState();
-                default -> null;
-            };
+            // каньон: сухая твердая земля широкими шрамами
+            case "canyon" -> patch > 0.72 ? (kind > 0.5 ? Blocks.COARSE_DIRT : Blocks.PACKED_MUD).defaultBlockState() : null;
+            // туманный лес: мох стелется большими коврами, подзол — редкой каймой у них
+            case "highland" -> patch > 0.60
+                    ? (kind > 0.30 ? Blocks.MOSS_BLOCK : Blocks.PODZOL).defaultBlockState()
+                    : null;
+            // топь: ил подстилает низины, корневая земля — островками
+            case "flooded" -> patch > 0.55
+                    ? (kind > 0.35 ? Blocks.MUD : Blocks.ROOTED_DIRT).defaultBlockState()
+                    : null;
+            // низина и бамбук: почти везде трава; изредка — корневая земля под большими деревьями
+            default -> patch > 0.78
+                    ? (kind > 0.55 ? Blocks.ROOTED_DIRT : Blocks.PODZOL).defaultBlockState()
+                    : null;
         };
         if (floor != null) {
             chunk.setBlockState(pos, floor, false);
         }
+    }
+
+    /**
+     * Плавный двумерный шум значений 0..1: случайные числа в узлах сетки с шагом cell,
+     * сглаженная билинейная интерполяция между ними. Детерминирован миром координат.
+     */
+    private static double noise(int x, int z, int cell, int seed) {
+        int gx = Math.floorDiv(x, cell);
+        int gz = Math.floorDiv(z, cell);
+        double fx = smooth(Math.floorMod(x, cell) / (double) cell);
+        double fz = smooth(Math.floorMod(z, cell) / (double) cell);
+        double a = grid(gx, gz, seed);
+        double b = grid(gx + 1, gz, seed);
+        double c = grid(gx, gz + 1, seed);
+        double d = grid(gx + 1, gz + 1, seed);
+        return lerp(lerp(a, b, fx), lerp(c, d, fx), fz);
+    }
+
+    private static double grid(int gx, int gz, int seed) {
+        int n = gx * 734287 + gz * 912931 + seed * 297121;
+        n = (n ^ (n >>> 13)) * 1274126177;
+        n = (n ^ (n >>> 16)) & Integer.MAX_VALUE;
+        return n / (double) Integer.MAX_VALUE;
+    }
+
+    private static double smooth(double t) {
+        return t * t * (3 - 2 * t);
+    }
+
+    private static double lerp(double a, double b, double t) {
+        return a + (b - a) * t;
     }
 
     /**

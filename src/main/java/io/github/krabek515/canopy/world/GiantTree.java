@@ -54,6 +54,10 @@ public final class GiantTree {
         level.setBlock(origin.offset(0, height - 1, 2), logZ, 2);
         level.setBlock(origin.offset(1, height - 1, 3), logZ, 2);
         hang(level, origin, height);
+        // ветви-спицы: крона читается как продолжение ствола, а не парящие блины
+        for (int sy = height - 5; sy <= height - 1; sy += 2) {
+            spokes(level, origin, sy, logX, logZ, random);
+        }
         level.setBlock(origin.offset(0, height, 1), CanopyBlocks.SILK_POD.get().defaultBlockState(), 2);
         return true;
     }
@@ -65,8 +69,32 @@ public final class GiantTree {
         }
     }
 
+    /** Короткие горизонтальные брёвна от ствола наружу — опора видимой кроны. */
+    private static void spokes(LevelAccessor level, BlockPos origin, int y, BlockState logX, BlockState logZ, RandomSource random) {
+        int len = 2 + random.nextInt(2);
+        for (int i = 2; i <= len + 1; i++) {
+            if (random.nextInt(4) != 0) {
+                level.setBlock(origin.offset(i, y, 0), logX, 2);
+            }
+            if (random.nextInt(4) != 0) {
+                level.setBlock(origin.offset(-i + 1, y, 1), logX, 2);
+            }
+            if (random.nextInt(4) != 0) {
+                level.setBlock(origin.offset(0, y, i), logZ, 2);
+            }
+            if (random.nextInt(4) != 0) {
+                level.setBlock(origin.offset(1, y, -i + 1), logZ, 2);
+            }
+        }
+    }
+
     private static void hang(LevelAccessor level, BlockPos origin, int height) {
+        java.util.Random sparse = new java.util.Random(origin.asLong());
         for (int y = 2; y < height - 2; y += 2) {
+            // лозы клочками, а не сплошной обмоткой: часть рядов пропадает, выше середины ещё реже
+            if (sparse.nextInt(3) == 0 || (y > height / 2 && sparse.nextInt(2) == 0)) {
+                continue;
+            }
             vine(level, origin.offset(-1, y, 0), VineBlock.EAST);
             vine(level, origin.offset(-1, y, 1), VineBlock.EAST);
             vine(level, origin.offset(2, y, 0), VineBlock.WEST);

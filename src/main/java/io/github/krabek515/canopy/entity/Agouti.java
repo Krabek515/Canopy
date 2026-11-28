@@ -33,7 +33,8 @@ public class Agouti extends Rabbit implements GeoEntity {
         this.goalSelector.addGoal(1, new PanicGoal(this, 1.7));
         this.goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Player.class, 12, 1.3, 1.55));
         this.goalSelector.addGoal(3, new AvoidEntityGoal<>(this, Jaguar.class, 16, 1.35, 1.7));
-        this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 1.05));
+        this.goalSelector.addGoal(4, new HerdGoal(this, 1.0, 14));
+        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.05));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8));
     }
 

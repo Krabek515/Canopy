@@ -46,6 +46,28 @@ public final class Bait {
         if (!player.getInventory().add(coat)) {
             player.drop(coat, false);
         }
+        // груз с пометкой — ценнее обычного тайника: того и жди хищника
+        net.minecraft.util.RandomSource rng = level.getRandom();
+        for (int draw = 0; draw < 2; draw++) {
+            ItemStack bonus = switch (rng.nextInt(5)) {
+                case 0 -> new ItemStack(CanopyItems.HIDE_LEGGINGS.get());
+                case 1 -> new ItemStack(CanopyItems.BANDAGE.get(), 2);
+                case 2 -> new ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 1 + rng.nextInt(3));
+                case 3 -> new ItemStack(CanopyItems.SILK.get(), 2);
+                default -> new ItemStack(CanopyItems.RUBBER_SAP.get(), 2);
+            };
+            if (!player.getInventory().add(bonus)) {
+                player.drop(bonus, false);
+            }
+        }
+        if (rng.nextFloat() < 0.3f) {
+            ItemStack rare = rng.nextBoolean()
+                    ? new ItemStack(net.minecraft.world.item.Items.DIAMOND, 1 + rng.nextInt(2))
+                    : new ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK);
+            if (!player.getInventory().add(rare)) {
+                player.drop(rare, false);
+            }
+        }
         JournalLearning.note(player, Journal.BAIT);
         CanopyAdvancements.award(player, "from_above");
         level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 0.55f, 0.9f);

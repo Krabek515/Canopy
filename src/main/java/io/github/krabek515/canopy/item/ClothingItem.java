@@ -9,7 +9,6 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.DyeableArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -22,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public class ClothingItem extends DyeableArmorItem {
+public class ClothingItem extends ArmorItem {
     private static final Map<EquipmentSlot, UUID> SPEED = Map.of(
             EquipmentSlot.HEAD, UUID.fromString("6b1e2a10-1f4a-4c3e-9a11-0a0b1c2d3e01"),
             EquipmentSlot.CHEST, UUID.fromString("6b1e2a10-1f4a-4c3e-9a11-0a0b1c2d3e02"),
@@ -73,11 +72,6 @@ public class ClothingItem extends DyeableArmorItem {
 
     public boolean heavy() {
         return this.heavy;
-    }
-
-    @Override
-    public int getColor(ItemStack stack) {
-        return this.color;
     }
 
     @Override

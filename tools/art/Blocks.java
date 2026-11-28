@@ -517,6 +517,32 @@ final class Blocks {
         }
         Art.write("block/fiber", fiber);
 
+        // верёвочная лестница целиком одной картинкой — как ванильная лестница:
+        // две скрученные плети по краям, бамбуковые перекладины, пустая сердцевина прозрачна
+        BufferedImage rope = Art.canvas(16, 16);
+        int strand = 0xFF6E5636, strandHi = 0xFF8A6E46, strandDark = 0xFF54402A;
+        int rung = 0xFFC9A86C, rungDark = 0xFF9F7E4E, node = 0xFF7A5C34;
+        for (int y = 0; y < 16; y++) {
+            // плети: 2px шириной у x=2..3 и x=12..13, винтовой светотенью по диагонали
+            for (int[] xs : new int[][]{{2, 3}, {12, 13}}) {
+                for (int x : xs) {
+                    boolean twist = ((x + y) % 4) < 2;
+                    int c = twist ? strand : strandDark;
+                    if ((x + y) % 8 == 0) c = strandHi;
+                    rope.setRGB(x, y, c);
+                }
+            }
+        }
+        // перекладины каждые 4 пикселя, чуть неровные — концы на плетях
+        for (int ry = 1; ry < 16; ry += 4) {
+            for (int x = 2; x <= 13; x++) {
+                int c = x % 5 == 0 ? node : rung;
+                rope.setRGB(x, ry, c);
+                rope.setRGB(x, ry + 1, x % 5 == 0 ? node : rungDark);
+            }
+        }
+        Art.write("block/rope_ladder", rope);
+
         // Срез бамбука: горизонтальная перекладина с узлами.
         BufferedImage bamboo = Art.canvas(16, 16);
         for (int y = 0; y < 16; y++) {

@@ -3,6 +3,7 @@ package io.github.krabek515.canopy.world;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.krabek515.canopy.Canopy;
+import io.github.krabek515.canopy.config.CanopyConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -67,7 +68,7 @@ public class CanopyBiomeSource extends BiomeSource {
     @Override
     public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
         Holder<Biome> vanilla = delegate.getNoiseBiome(x, y, z, sampler);
-        if (!vanilla.is(BiomeTags.IS_JUNGLE)) {
+        if (!vanilla.is(BiomeTags.IS_JUNGLE) || !CanopyConfig.REPLACE_VANILLA_JUNGLES.get()) {
             return vanilla;
         }
         Climate.TargetPoint p = sampler.sample(x, y, z);

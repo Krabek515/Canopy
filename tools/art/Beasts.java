@@ -158,16 +158,16 @@ final class Beasts {
         BufferedImage img = Art.canvas(64, 64);
         // корпус
         box(img, rng, 0, 20, 8, 6, 16, JAG_BASE, JAG_LIGHT, JAG_BELLY, 0.9f);
-        rosettes(img, rng, 0, 20, 8, 6, 16, 26);
+        rosettes(img, rng, 0, 20, 8, 6, 16, 12);
         // хребет
         box(img, rng, 0, 55, 7, 1, 8, Art.shade(JAG_BASE, 0.9f), JAG_BASE, JAG_BASE, 0.9f);
-        rosettes(img, rng, 0, 55, 7, 1, 8, 4);
+        rosettes(img, rng, 0, 55, 7, 1, 8, 2);
         // шея
         box(img, rng, 42, 0, 6, 5, 4, JAG_BASE, JAG_LIGHT, JAG_BELLY, 0.9f);
-        rosettes(img, rng, 42, 0, 6, 5, 4, 5);
+        rosettes(img, rng, 42, 0, 6, 5, 4, 3);
         // голова
         box(img, rng, 0, 0, 6, 5, 6, JAG_BASE, JAG_LIGHT, JAG_BELLY, 0.9f);
-        rosettes(img, rng, 0, 0, 6, 5, 6, 6);
+        rosettes(img, rng, 0, 0, 6, 5, 6, 4);
         // чистая морда без розеток: передняя грань (u+d, v+d) = (6,6), размер 6x5
         int fx = 0 + 6, fy = 0 + 6;
         Art.fill(img, fx, fy, 6, 5, Art.shade(JAG_BASE, 1.05f));
@@ -198,33 +198,35 @@ final class Beasts {
     static void monkey() throws IOException {
         Random rng = new Random(5);
         BufferedImage img = Art.canvas(64, 64);
-        // тело 6x7x4 at (0,0): спина темнее, живот светлее
-        box(img, rng, 0, 0, 6, 7, 4, MON_BASE, MON_LIGHT, MON_LIGHT, 0.88f);
-        // голова 6x6x6 at (20,0): тёмная шапка сверху, светлое лицо спереди
-        box(img, rng, 20, 0, 6, 6, 6, MON_BASE, MON_CAP, MON_LIGHT, 0.88f);
-        int fx = 26, fy = 6; // перед головы 6x6
-        Art.fill(img, fx, fy + 1, 6, 5, MON_FACE);
-        for (int x = 0; x < 6; x++) {
-            if (rng.nextInt(3) == 0) Art.put(img, fx + x, fy + 1, MON_CAP); // неровная граница шапки
+        // тело 4x4x8 at (0,0) — горизонтальное, спина темнее боков
+        box(img, rng, 0, 0, 4, 4, 8, MON_BASE, Art.shade(MON_BASE, 0.9f), MON_LIGHT, 0.88f);
+        // голова 4x4x4 at (24,0): светлая морда на передней грани, тёмная шапка сверху
+        box(img, rng, 24, 0, 4, 4, 4, MON_BASE, MON_CAP, MON_LIGHT, 0.88f);
+        int fx = 24 + 4, fy = 0 + 4; // перед головы 4x4
+        Art.fill(img, fx + 1, fy + 1, 3, 3, MON_FACE);
+        Art.fill(img, fx, fy + 2, 1, 2, MON_FACE);
+        Art.put(img, fx + 1, fy + 2, MON_CAP); // глаза близко, как у капуцина
+        Art.put(img, fx + 3, fy + 2, MON_CAP);
+        Art.put(img, fx + 2, fy + 3, Art.shade(MON_FACE, 0.7f)); // нос-рот
+        // морда 3x2x1 at (40,0): перед (41,1) 3x2
+        box(img, rng, 40, 0, 3, 2, 1, MON_FACE, MON_FACE, MON_FACE, 0.95f);
+        Art.put(img, 41, 1, MON_SKIN);
+        Art.put(img, 43, 1, MON_SKIN);
+        // уши 1x2x2 at (48,0)
+        box(img, rng, 48, 0, 1, 2, 2, MON_BASE, MON_BASE, MON_SKIN, 0.9f);
+        // конечности 2x5x2 at (0,12): темнее тела, кисти/стопы совсем тёмные
+        box(img, rng, 0, 12, 2, 5, 2, Art.shade(MON_BASE, 0.85f), MON_BASE, MON_SKIN, 0.88f);
+        for (int x = 0; x < 8; x++) {
+            Art.put(img, x, 12 + 2 + 4, MON_SKIN); // нижний ряд граней конечности
         }
-        eye(img, fx + 1, fy + 2, MON_FACE);
-        eye(img, fx + 4, fy + 2, MON_FACE);
-        // морда 3x2x1 at (44,0): перед (45,1) 3x2
-        box(img, rng, 44, 0, 3, 2, 1, MON_FACE, MON_FACE, MON_FACE, 0.95f);
-        Art.fill(img, 45, 1, 1, 1, MON_SKIN);
-        Art.fill(img, 47, 1, 1, 1, MON_SKIN);
-        Art.fill(img, 45, 2, 3, 1, Art.shade(MON_FACE, 0.8f));
-        // уши 1x2x2 at (52,0)
-        box(img, rng, 52, 0, 1, 2, 2, MON_BASE, MON_BASE, MON_SKIN, 0.9f);
-        // руки 2x9x2 at (0,12): кисти тёмные
-        box(img, rng, 0, 12, 2, 9, 2, MON_BASE, MON_LIGHT, MON_SKIN, 0.88f);
-        for (int x = 0; x < 8; x++) for (int y = 0; y < 2; y++) Art.put(img, x, 14 + 9 - 2 + y, MON_SKIN);
-        // ноги 2x5x2 at (8,12)
-        box(img, rng, 8, 12, 2, 5, 2, MON_BASE, MON_LIGHT, MON_SKIN, 0.88f);
-        for (int x = 8; x < 16; x++) Art.put(img, x, 14 + 5 - 1, MON_SKIN);
-        // хвост
-        box(img, rng, 16, 12, 2, 2, 8, MON_BASE, MON_LIGHT, MON_LIGHT, 0.88f);
-        box(img, rng, 36, 12, 2, 2, 6, MON_BASE, MON_LIGHT, MON_LIGHT, 0.88f);
+        // хвост 2x2x7 at (8,12) и кончик 2x2x5 at (26,12): кольца через пиксель
+        box(img, rng, 8, 12, 2, 2, 7, MON_BASE, MON_BASE, MON_LIGHT, 0.88f);
+        box(img, rng, 26, 12, 2, 2, 5, Art.shade(MON_BASE, 0.85f), MON_BASE, MON_LIGHT, 0.88f);
+        // тёмные кольца на хвосте: боковые грани — строки y14-15, длина по x с шагом
+        for (int x = 8 + 7 - 1; x >= 8; x -= 2) {
+            Art.put(img, x, 12 + 2, MON_SKIN);
+            Art.put(img, x, 12 + 3, MON_SKIN);
+        }
         Art.write("entity/monkey", img);
     }
 
@@ -294,7 +296,7 @@ final class Beasts {
         for (int y = y0; y < y0 + h; y++) {
             for (int x = x0; x < x0 + w; x++) {
                 int r = rng.nextInt(10);
-                int c = r < 6 ? color : r < 9 ? Art.shade(color, 0.93f) : Art.shade(color, 1.07f);
+                int c = r < 8 ? color : r < 9 ? Art.shade(color, 0.95f) : Art.shade(color, 1.05f);
                 Art.put(img, x, y, c);
             }
         }
@@ -303,21 +305,35 @@ final class Beasts {
     /** Розетки ягуара по верху и бокам куба: тёмное кольцо, внутри темнее базы. */
     static void rosettes(BufferedImage img, Random rng, int u, int v, int w, int h, int d, int count) {
         int[][] faces = {{u + d, v, w, d}, {u, v + d, d, h}, {u + d, v + d, w, h}, {u + d + w, v + d, d, h}, {u + d + w + d, v + d, w, h}};
-        for (int i = 0; i < count; i++) {
+        java.util.HashSet<Long> used = new java.util.HashSet<>();
+        int tries = 0;
+        int placed = 0;
+        // пятна не слипаются: между центрами минимум 2 пикселя
+        while (placed < count && tries < count * 20) {
+            tries++;
             int[] f = faces[rng.nextInt(faces.length)];
-            if (f[2] < 3 || f[3] < 3) {
-                spotOn(img, rng, f);
-                continue;
+            int x = f[0] + rng.nextInt(Math.max(1, f[2] - 1));
+            int y = f[1] + rng.nextInt(Math.max(1, f[3] - 1));
+            long key = ((long) x << 20) | y;
+            boolean near = false;
+            for (long k : used) {
+                int ox = (int) (k >> 20), oy = (int) (k & 0xFFFFF);
+                if (Math.abs(ox - x) < 2 && Math.abs(oy - y) < 2) { near = true; break; }
             }
-            int x = f[0] + rng.nextInt(f[2] - 2);
-            int y = f[1] + rng.nextInt(f[3] - 2);
-            // кольцо 3x3 с разрывом
-            for (int dy = 0; dy < 3; dy++) for (int dx = 0; dx < 3; dx++) {
-                boolean edge = dx == 0 || dy == 0 || dx == 2 || dy == 2;
-                boolean corner = (dx == 0 || dx == 2) && (dy == 0 || dy == 2);
-                if (corner && rng.nextBoolean()) continue;
-                Art.put(img, x + dx, y + dy, edge ? JAG_SPOT : JAG_SPOT_IN);
+            if (near) continue;
+            used.add(key);
+            // маленькая розетка: тёмная точка, изредка — разомкнутое кольцо 3x3
+            if (rng.nextInt(3) == 0 && f[2] >= 4 && f[3] >= 4) {
+                for (int dy = 0; dy < 3; dy++) for (int dx = 0; dx < 3; dx++) {
+                    boolean edge = dx == 0 || dy == 0 || dx == 2 || dy == 2;
+                    if (!edge || rng.nextInt(3) == 0) continue;
+                    Art.put(img, x + dx, y + dy, JAG_SPOT);
+                }
+                if (rng.nextBoolean()) Art.put(img, x + 1, y + 1, JAG_SPOT_IN);
+            } else {
+                Art.put(img, x, y, JAG_SPOT);
             }
+            placed++;
         }
     }
 
